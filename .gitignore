@@ -1,0 +1,14 @@
+bin/
+obj/
+.vs/
+.vscode/
+.idea/
+*.user
+TestResults/
+appsettings.Development.json
+node_modules/
+dist/
+coverage/
+.env
+.env.local
+tsconfig.tsbuildinfo
