@@ -8,6 +8,7 @@ import PatientFormPage from '@/features/patients/PatientFormPage'
 import PatientDetailsPage from '@/features/patients/PatientDetailsPage'
 import PreAuthorizationsPage from '@/features/pre-authorizations/PreAuthorizationsPage'
 import PreAuthorizationFormPage from '@/features/pre-authorizations/PreAuthorizationFormPage'
+import HrmsPage from '@/features/hrms/HrmsPage'
 
 export default function AppRoutes() {
   return (
@@ -24,6 +25,9 @@ export default function AppRoutes() {
             <Route path="pre-authorizations" element={<PreAuthorizationsPage />} />
             <Route path="pre-authorizations/new" element={<PreAuthorizationFormPage />} />
             <Route path="pre-authorizations/:id" element={<PreAuthorizationFormPage />} />
+          </Route>
+          <Route element={<ProtectedRoute roles={['Admin']} />}>
+            <Route path="hrms" element={<HrmsPage />} />
           </Route>
         </Route>
       </Route>

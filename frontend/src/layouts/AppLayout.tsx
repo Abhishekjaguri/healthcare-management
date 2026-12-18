@@ -1,10 +1,11 @@
 import { LogOut } from 'lucide-react'
-import { NavLink, Outlet } from 'react-router-dom'
+import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { navigation, roleLabels } from '@/config/navigation'
 import { useAuth } from '@/context/AuthContext'
 
 export default function AppLayout() {
   const { user, logout } = useAuth()
+  const { pathname } = useLocation()
   const items = navigation.filter((item) => user && item.roles.includes(user.role))
 
   return (
@@ -32,7 +33,7 @@ export default function AppLayout() {
           </button>
         </div>
       </aside>
-      <main className="content">
+      <main className={pathname === '/hrms' ? 'content wide' : 'content'}>
         <Outlet />
       </main>
     </div>
