@@ -28,7 +28,7 @@ public class PatientService(IAppDbContext db, IPatientExtractor extractor) : IPa
     public async Task<PatientDto> CreateAsync(PatientRequest request, CancellationToken cancellationToken)
     {
         Validate(request);
-        var patient = new Patient { PatientCode = $"PT-{Guid.NewGuid():N}"[..11].ToUpperInvariant(), Source = request.Source };
+        var patient = new Patient { PatientCode = await NewPatientCodeAsync(cancellationToken), Source = request.Source };
         Map(request, patient);
 
         var isDuplicate = await db.Patients.AnyAsync(p => p.FirstName == patient.FirstName && p.LastName == patient.LastName
@@ -60,6 +60,14 @@ public class PatientService(IAppDbContext db, IPatientExtractor extractor) : IPa
 
     private async Task<Patient> FindAsync(int id, CancellationToken cancellationToken) =>
         await db.Patients.FirstOrDefaultAsync(p => p.Id == id, cancellationToken) ?? throw new NotFoundException("Patient", id);
+
+    private async Task<string> NewPatientCodeAsync(CancellationToken cancellationToken)
+    {
+        string code;
+        do code = $"PT-{Guid.NewGuid():N}"[..11].ToUpperInvariant();
+        while (await db.Patients.AnyAsync(p => p.PatientCode == code, cancellationToken));
+        return code;
+    }
 
     private static void Validate(PatientRequest request)
     {
