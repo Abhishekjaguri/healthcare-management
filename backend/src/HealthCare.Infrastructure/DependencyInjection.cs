@@ -26,7 +26,7 @@ public static class DependencyInjection
         if (string.IsNullOrWhiteSpace(configuration["Ai:ApiKey"]))
             services.AddScoped<IPatientExtractor, TextPatientExtractor>();
         else
-            services.AddHttpClient<IPatientExtractor, ClaudePatientExtractor>();
+            services.AddHttpClient<IPatientExtractor, GeminiPatientExtractor>();
 
         var jwt = configuration.GetSection("Jwt").Get<JwtSettings>() ?? new JwtSettings();
         services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(o => o.TokenValidationParameters = new TokenValidationParameters
